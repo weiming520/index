@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>团队介绍</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
+body{
+  background:#f5f7fa;
+  padding-bottom:70px; 
+}
+
+.page{
+  display:none;
+  padding:40px 20px;
+  max-width:500px;
+  margin:0 auto;
+}
+.page.active{display:block;}
+
+.btn{
+  display:block;
+  width:100%;
+  padding:16px;
+  margin:12px 0;
+  border:none;
+  border-radius:10px;
+  font-size:18px;
+  color:#fff;
+  text-align:center;
+  text-decoration:none;
+}
+.baidu{background:#2982ff;}
+.qihu{background:#00a4ff;}
+
+.nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:60px;
+  background:#fafafa;
+  display:flex;
+  box-shadow:0 -2px 10px rgba(0,0,0,0.08);
+}
+.nav-item{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  color:#666;
+  cursor:pointer;
+}
+.tadt{
+    display: flex;
+  justify-content: center;
+}
+.nav-item.active{color:#2982ff;font-weight:bold;}
+</style>
+</head>
+<body>
+<div class="page active" id="home">
+
+    <div class="tadt">团队介绍</div>
+    <div>小组成员及分工：组长/项目统筹：饶梦平
+（建筑消防工程专业），负责项目整体规划、消防专业内容审核、对外合作对接；<br>
+产品设计：唐伟铭，负责网页界面设计、用户体验优化；<br>
+技术开发：唐伟铭，负责微信小程序前端开发、云环境搭建；<br>
+市场运营：王毅，负责推广宣传、用户拓展、合作洽谈；<br>
+财务规划：王毅，负责成本预算、收支预测、财务报表撰写；<br>
+文档管理：饶梦平，负责计划书撰写、资料整理、格式规范。<br><br>
+本项目为跨专业创业团队，成员涵盖建筑消防工程、计算机技术、市场营销、设计文案等专业，结构搭配合理，分工清晰互补。
+项目负责人具备消防专业知识，熟悉消防巡检规范、隐患分类标准，能够保证小程序专业逻辑符合行业要求；
+技术成员成熟，网页开发与云开发配置，可独立完成前后端功能搭建；设计与运营成员负责界面美化、宣传推广、对外对接；
+财务与文案成员负责预算规划、资料整理、计划书撰写。团队执行力强、协作高效，既能保证产品技术落地，又能兼顾专业合规与市场推广，具备完整项目运营能力。</div>
+</div>
+
+
+
+
+
+<div class="nav">
+  <a href="https://weiming520.github.io/index/Home.html" target="_blank" class="nav-item">返回</a>
+</div>
+
+<script>
+const navItems=document.querySelectorAll('.nav-item');
+const pages=document.querySelectorAll('.page');
+
+navItems.forEach(item=>{
+  item.onclick=()=>{
+
+    navItems.forEach(n=>n.classList.remove('active'));
+    item.classList.add('active');
+
+    const target=item.dataset.page;
+    pages.forEach(p=>p.classList.remove('active'));
+    document.getElementById(target).classList.add('active');
+  }
+})
+</script>
+</body>
+</html>

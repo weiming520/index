@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>照片上传</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
+body{padding:20px;max-width:600px;margin:0 auto;background:#f7f9fa}
+.box{background:#fff;padding:20px;border-radius:12px}
+h2{text-align:center;margin-bottom:20px}
+input{width:100%;margin-bottom:12px}
+textarea{width:100%;padding:10px;margin-bottom:12px;border:1px solid #ddd;border-radius:6px}
+button{width:100%;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-size:16px}
+#preview{width:100%;margin-top:15px;border-radius:6px}
+canvas{display:none}
+
+.nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:60px;
+  background:#fafafa;
+  display:flex;
+  box-shadow:0 -2px 10px rgba(0,0,0,0.08);
+}
+.nav-item{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  color:#666;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>巡检图片上传</h2>
+  <input type="file" id="file" accept="image/*">
+  <textarea id="note" placeholder="备注内容（可选）"></textarea>
+  <button id="saveBtn">添加水印并保存</button>
+  <img id="preview">
+  <canvas id="cvs"></canvas>
+</div>
+
+
+<div class="nav">
+  <a href="https://weiming520.github.io/index/Home.html" target="_blank" class="nav-item">返回</a>
+</div>
+
+<script>
+const file=document.getElementById('file');
+const note=document.getElementById('note');
+const saveBtn=document.getElementById('saveBtn');
+const preview=document.getElementById('preview');
+const cvs=document.getElementById('cvs');
+const ctx=cvs.getContext('2d');
+
+let imgObj=null;
+let timeStr='';
+
+
+file.onchange=e=>{
+  const f=e.target.files[0];
+  if(!f)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    imgObj=new Image();
+    imgObj.src=ev.target.result;
+    imgObj.onload=()=>{
+      preview.src=imgObj.src;
+
+      timeStr=new Date().toLocaleString('zh-CN');
+    }
+  }
+  reader.readAsDataURL(f);
+}
+
+
+saveBtn.onclick=()=>{
+  if(!imgObj){alert('先选图片');return}
+  cvs.width=imgObj.width;
+  cvs.height=imgObj.height;
+  ctx.drawImage(imgObj,0,0);
+
+
+  const text=note.value.trim()?timeStr+'\n'+note.value:timeStr;
+
+  const fontSize=Math.max(imgObj.width*0.035,16);
+  ctx.font=`bold ${fontSize}px Arial`;
+  ctx.textAlign='right';
+  ctx.textBaseline='bottom';
+
+  ctx.fillStyle='#ffffff';
+  ctx.strokeStyle='#000000';
+  ctx.lineWidth=3;
+
+  const pad=20;
+  const x=cvs.width-pad;
+  let y=cvs.height-pad;
+
+
+  const lines=text.split('\n');
+  for(let i=lines.length-1;i>=0;i--){
+    ctx.strokeText(lines[i],x,y);
+    ctx.fillText(lines[i],x,y);
+    y-=fontSize+6;
+  }
+
+
+  const a=document.createElement('a');
+  a.download='水印图片_'+Date.now()+'.jpg';
+  a.href=cvs.toDataURL('image/jpeg',0.95);
+  a.click();
+}
+</script>
+</body>
+</html>

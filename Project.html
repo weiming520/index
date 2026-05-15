@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目介绍</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
+body{
+  background:#f5f7fa;
+  padding-bottom:70px; 
+}
+
+.page{
+  display:none;
+  padding:40px 20px;
+  max-width:500px;
+  margin:0 auto;
+}
+.page.active{display:block;}
+
+.btn{
+  display:block;
+  width:100%;
+  padding:16px;
+  margin:12px 0;
+  border:none;
+  border-radius:10px;
+  font-size:18px;
+  color:#fff;
+  text-align:center;
+  text-decoration:none;
+}
+.baidu{background:#2982ff;}
+.qihu{background:#00a4ff;}
+
+.nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:60px;
+  background:#fff;
+  display:flex;
+  box-shadow:0 -2px 10px rgba(0,0,0,0.08);
+}
+.nav-item{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  color:#666;
+  cursor:pointer;
+}
+.tadt{
+    display: flex;
+  justify-content: center;
+}
+.nav-item.active{color:#2982ff;font-weight:bold;}
+</style>
+</head>
+<body>
+<div class="page active" id="home">
+
+    <div class="tadt">项目介绍</div>
+    <div>本项目为“消防巡检‘随手拍’静态网站”，是一个聚焦高校校园、社区物业、街边小微商户的轻量化智慧消防管理工具。
+      巡检人员日常巡查时，发现消防通道堵塞、灭火器过期、线路老化、应急照明损坏等隐患，可直接打开微信小程序随手拍照、自动定位、填写简单描述，一键完成隐患上报。
+      管理人员通过后台实时查看所有隐患信息，可分类审核、指派整改、跟踪进度、标记闭环，自动留存巡检台账与整改记录，
+      真正实现消防隐患从发现、上报、审核、整改到复查的全流程闭环管理。</div>
+</div>
+
+<div class="nav">
+  <a href="https://weiming520.github.io/index/Home.html" target="_blank" class="nav-item">返回</a>
+</div>
+
+<script>
+const navItems=document.querySelectorAll('.nav-item');
+const pages=document.querySelectorAll('.page');
+
+navItems.forEach(item=>{
+  item.onclick=()=>{
+
+    navItems.forEach(n=>n.classList.remove('active'));
+    item.classList.add('active');
+
+    const target=item.dataset.page;
+    pages.forEach(p=>p.classList.remove('active'));
+    document.getElementById(target).classList.add('active');
+  }
+})
+</script>
+</body>
+</html>
